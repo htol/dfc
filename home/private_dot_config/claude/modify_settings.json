@@ -1,8 +1,10 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* Merge into the existing settings: Claude Code writes to this file itself. */ -}}
 {{- $settings := dict -}}
+{{- $before := "" -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
+{{-   $before = toJson $settings -}}
 {{- end -}}
 {{- $settings = setValueAtPath "attribution.commit" "" $settings -}}
 {{- $settings = setValueAtPath "attribution.pr" "" $settings -}}
@@ -34,4 +36,9 @@
 {{-     end -}}
 {{-   end -}}
 {{- end -}}
-{{- toPrettyJson "  " $settings -}}
+{{- /* Pass the file through unchanged when no value changed: toPrettyJson sorts keys, Claude Code does not. */ -}}
+{{- if eq $before (toJson $settings) -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   toPrettyJson "  " $settings -}}
+{{- end -}}
