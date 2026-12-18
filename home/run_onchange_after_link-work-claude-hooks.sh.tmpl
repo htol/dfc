@@ -1,0 +1,29 @@
+{{- if .is_work -}}
+#!/bin/bash
+# Link each hook from the work repository into the Claude hooks directory.
+# Re-runs when the set of work hooks changes: {{ glob (joinPath .chezmoi.homeDir ".config/work/claude/hooks/*") | join " " | sha256sum }}
+set -euo pipefail
+
+src="$HOME/.config/work/claude/hooks"
+dst="$HOME/.config/claude/hooks"
+[[ -d "$src" ]] || exit 0
+mkdir -p "$dst"
+
+for f in "$src"/*; do
+    [[ -e "$f" ]] || continue
+    link="$dst/$(basename "$f")"
+    if [[ -e "$link" && ! -L "$link" ]]; then
+        echo "link-work-claude-hooks: $link exists and is not a symlink, skipped" >&2
+        continue
+    fi
+    ln -sfn "$f" "$link"
+done
+
+# Drop links to hooks that were removed from the work repository.
+for link in "$dst"/*; do
+    [[ -L "$link" && ! -e "$link" ]] || continue
+    case "$(readlink "$link")" in
+        "$src"/*) rm "$link" ;;
+    esac
+done
+{{ end -}}
