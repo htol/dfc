@@ -18,6 +18,10 @@ custom-checks.ps1
 .config/claude/hooks/cost-cache.sh
 {{- end }}
 
+{{- if not (and .is_work (stat (joinPath .chezmoi.homeDir ".config/work/claude/agents"))) }}
+.config/claude/agents
+{{- end }}
+
 {{- if ne .chezmoi.os "darwin" }}
 Library/**
 {{- end }}
