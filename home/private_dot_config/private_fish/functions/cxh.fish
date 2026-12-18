@@ -11,5 +11,5 @@ function cxh --description 'Start Codex with the latest available Sol and high r
         echo 'cxh: No available Sol model with high reasoning found' >&2
         return 1
     end
-    command codex --model $model --config 'model_reasoning_effort="high"' $argv
+    command codex --model $model --config 'model_reasoning_effort="high"' --approve-for-me $argv
 end
