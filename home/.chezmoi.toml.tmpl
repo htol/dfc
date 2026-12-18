@@ -7,7 +7,6 @@
 {{- $npmrc := "" -}}
 {{- $sentry_host := "" -}}
 {{- $sentry_keychain_service := "" -}}
-{{- $work_agents_md := "" -}}
 {{- $work_repos_agents_md := "" -}}
 {{- $backup_server := "" -}}
 
@@ -32,10 +31,6 @@
 {{- end -}}
 
 {{- if $is_work -}}
-{{-   $work_agents_file := joinPath .chezmoi.homeDir ".config/work/agents/AGENTS.md.part" -}}
-{{-   if stat $work_agents_file -}}
-{{-     $work_agents_md = include $work_agents_file -}}
-{{-   end -}}
 {{-   $work_repos_agents_file := joinPath .chezmoi.homeDir ".config/work/agents/repos-AGENTS.md.part" -}}
 {{-   if stat $work_repos_agents_file -}}
 {{-     $work_repos_agents_md = include $work_repos_agents_file -}}
@@ -76,9 +71,6 @@
 {{- end }}
 {{- if $sentry_keychain_service }}
     sentry_keychain_service = {{ $sentry_keychain_service | quote }}
-{{- end }}
-{{- if $work_agents_md }}
-    work_agents_md = {{ $work_agents_md | quote }}
 {{- end }}
 {{- if $work_repos_agents_md }}
     work_repos_agents_md = {{ $work_repos_agents_md | quote }}
