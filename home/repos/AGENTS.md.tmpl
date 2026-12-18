@@ -1,4 +1,6 @@
-# Stack choices in ~/repos
+# Instructions for ~/repos
+
+## Stack choices
 
 Before a new project, or a new component that needs its own stack
 (a UI, a service, a desktop app), propose a stack and discuss it with
@@ -11,5 +13,7 @@ My preferences, as input to that discussion, not rules:
 - UI: Svelte + Vite with TypeScript; Nord or One Dark theme.
 - Desktop apps: Tauri.
 - Backend and CLI tools: Go or Python.
+{{- if and .is_work (hasKey . "work_repos_agents_md") }}
 
-Code, comments, commits and docs are in English only.
+{{ .work_repos_agents_md | trim }}
+{{- end }}
