@@ -51,7 +51,7 @@ case "$cmd" in
         restic init "$@"
         ;;
     backup)
-        restic backup "$HOME" --exclude-file "$excludes_file" "$@"
+        restic backup "$HOME" --one-file-system --exclude-file "$excludes_file" "$@"
         restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
         restic snapshots --latest 5 --compact
         ;;
