@@ -8,6 +8,8 @@
 {{- end -}}
 {{- $settings = setValueAtPath "attribution.commit" "" $settings -}}
 {{- $settings = setValueAtPath "attribution.pr" "" $settings -}}
+{{- $settings = setValueAtPath "disableClaudeAiConnectors" true $settings -}}
+{{- $settings = setValueAtPath "enableArtifact" false $settings -}}
 {{- $settings = setValueAtPath "pluginConfigs.cc-plugin-agents-md@builtin.options.instructionFiles" "claude-md-and-agents-md" $settings -}}
 {{- /* On work machines, append hooks from the work repository unless their command is already present. */ -}}
 {{- if .is_work -}}
