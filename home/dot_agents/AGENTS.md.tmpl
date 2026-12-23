@@ -177,4 +177,4 @@ Every section below states obligations, except `## Preferences`, which does not.
 - Shared skills live in `~/.agents/skills` (installer-managed, see `~/.agents/.skill-lock.json`).
   Install new shared skills there, not into an agent-specific directory.
 - Codex and pi discover that directory natively at user level. Claude Code only reads
-  `~/.claude/skills`, where the installer maintains one symlink per skill.
+  `$CLAUDE_CONFIG_DIR/skills`, so a shared skill needs a symlink there.
