@@ -67,7 +67,8 @@ Every section below states obligations, except `## Preferences`, which does not.
 ## Scope
 
 - Before the first edit, list the files you will change and why. Anything not on that list ends the
-  turn and asks — another module, an unrelated manifest, a neighbouring config included.
+  turn and asks — another module, an unrelated manifest, a neighbouring config included. Tests and
+  docs of the same change are the exception: add them to the list yourself, name them and continue.
 - No drive-by work, including inside a file that is legitimately on that list: no opportunistic
   refactors, renames, dependency bumps, reformatting, or removal of code you were not asked about
   (qualifiers like `final`, comments, guards, existing tests).
@@ -78,6 +79,9 @@ Every section below states obligations, except `## Preferences`, which does not.
   strength of a question.
 - Never overwrite or replace an existing config, dotfile or lockfile in place: show the diff and end
   the turn. Agreement to a change is not agreement to its text, however obvious the improvement.
+  Exception: when the user directly asked for this change to a config or dotfile, edit the lines it
+  needs without a second stop and show the diff afterwards. Replacing a whole file and changing a
+  lockfile still stop.
 - Leave no residue in the repository, the home directory or the system: temp files, scratch
   directories, extra git worktrees, throwaway commits and branches created there are removed in
   the same turn that created them.
