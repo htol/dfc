@@ -20,6 +20,8 @@
 - `~/.config/wireplumber/wireplumber.conf.d/51-uac2-mic-priority.conf` —
   keeps the UAC-2 as the fallback default source (priority 3000) when
   EasyEffects is not running; the Bluetooth headset mic never wins.
+- `~/.config/wireplumber/wireplumber.conf.d/53-uac2-pro-audio.conf` —
+  selects the Pro Audio profile, which the preset autoload depends on.
 
 ## Verify after restore
 
