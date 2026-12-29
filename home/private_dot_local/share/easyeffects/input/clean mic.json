@@ -1,6 +1,8 @@
 {
     "input": {
-        "blocklist": [],
+        "blocklist": [
+            "alsa_capture.wtf"
+        ],
         "compressor#0": {
             "attack": 20.0,
             "boost-amount": 6.0,
@@ -785,9 +787,9 @@
             "width": 4.0
         },
         "gate#0": {
-            "attack": 5.0,
+            "attack": 1.0,
             "bypass": false,
-            "curve-threshold": -36.0,
+            "curve-threshold": -48.0,
             "curve-zone": -6.0,
             "dry": -80.01,
             "hpf-frequency": 200.0,
@@ -804,13 +806,13 @@
             "lpf-mode": "12 dB/oct",
             "makeup": 0.0,
             "output-gain": 0.0,
-            "reduction": -60.0,
+            "reduction": -12.0,
             "release": 250.0,
             "sidechain": {
-                "lookahead": 5.0,
+                "lookahead": 20.0,
                 "mode": "RMS",
                 "preamp": 6.0,
-                "reactivity": 60.0,
+                "reactivity": 10.0,
                 "source": "Middle",
                 "stereo-split-source": "Left/Right",
                 "type": "Internal"

@@ -15,6 +15,12 @@
 
 - `input/clean mic.json` — input preset:
   high-pass 80 Hz x4 -> DeepFilterNet -> EQ -> gate -> compressor.
+  The gate only softens pauses (-12 dB): a deep, slow one cuts quiet
+  consonants after a pause, so speech recognition hears "уж" for "пуш".
+  Short words still suffer, so the dictation app `wtf` is in the preset's
+  blocklist and records the bare microphone. WirePlumber may still remember
+  `easyeffects_source` for it from before; while it records, clear that with
+  `pw-metadata -- <node id> target.object -1 Spa:Id`.
 - `autoload/input/alsa_input.usb-ZOOM_Corporation_UAC-2_*.json` — loads the
   preset automatically when the UAC-2 input appears.
 - `~/.config/wireplumber/wireplumber.conf.d/51-uac2-mic-priority.conf` —
