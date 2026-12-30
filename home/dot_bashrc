@@ -168,3 +168,24 @@ fi
 #[[ -s "/usr/share/fzf/shell/key-bindings.bash" ]] && source "/usr/share/fzf/shell/key-bindings.bash"
 
 [[ -n $HOME ]] && [[ -s "$HOME/.config/local_aliases" ]] && source "$HOME/.config/local_aliases"
+
+# ssh: on a changed host key, offer to drop the stale known_hosts entry and
+# reconnect, accepting the new key without a second prompt.
+ssh() {
+    local err rc host file ans
+    err=$(mktemp) || { command ssh "$@"; return; }
+    { command ssh "$@" 2>&1 1>&3 3>&- | tee "$err" >&2; } 3>&1
+    rc=${PIPESTATUS[0]}
+    if [ "$rc" -ne 255 ] || ! grep -q 'REMOTE HOST IDENTIFICATION HAS CHANGED' "$err"; then
+        rm -f "$err"
+        return "$rc"
+    fi
+    host=$(sed -n 's/^Host key for \(.*\) has changed.*/\1/p' "$err" | head -n1)
+    file=$(sed -n 's/^Offending .* key in \(.*\):[0-9]*$/\1/p' "$err" | head -n1)
+    rm -f "$err"
+    [ -n "$host" ] || return "$rc"
+    read -r -p "Replace the known_hosts key for $host and reconnect? [y/N] " ans </dev/tty
+    case $ans in [yY]*) ;; *) return "$rc" ;; esac
+    ssh-keygen -R "$host" ${file:+-f "$file"} >/dev/null || return
+    command ssh -o StrictHostKeyChecking=accept-new "$@"
+}
